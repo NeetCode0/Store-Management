@@ -1,63 +1,90 @@
 <x-app-layout>
-    <div class="py-12 bg-slate-50 min-h-screen text-slate-800">
+    <div class="py-10 bg-slate-900 min-h-screen text-slate-100 font-sans">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            <div class="flex flex-col md:flex-row md:items-end md:justify-between border-b border-slate-200 pb-6 mb-8 gap-4">
+
+            <!-- Header Section -->
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8 pb-6 border-b border-slate-800 gap-4">
                 <div>
-                    <h1 class="text-2xl font-light tracking-wide text-slate-900 uppercase">Katalog / <span class="font-bold text-indigo-600">Produk</span></h1>
+                    <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-teal-400">
+                        <span>Katalog</span>
+                        <span>/</span>
+                        <span>Produk</span>
+                    </div>
+                    <h1 class="text-3xl font-extrabold text-white tracking-tight mt-1">Daftar Inventaris Produk</h1>
                     <p class="text-xs text-slate-400 mt-1">Daftar inventori barang fisik gudang pusat.</p>
                 </div>
-                <a href="{{ route('produk.create') }}" class="px-5 py-2.5 bg-slate-900 text-white hover:bg-slate-800 text-xs font-bold uppercase tracking-widest rounded transition-all shadow-sm">
-                    + Registrasi Item
-                </a>
+
+                <div>
+                    <a href="{{ route('produk.create') }}" class="inline-flex items-center gap-2 px-4 py-2.5 bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-sm rounded-xl shadow-lg shadow-teal-500/20 transition-all duration-200">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                        </svg>
+                        <span>Registrasi Item</span>
+                    </a>
+                </div>
             </div>
 
-            <div class="bg-white shadow-sm border border-slate-200/80 rounded-sm overflow-hidden">
-                <table class="w-full text-sm">
-                    <thead>
-                        <tr class="bg-slate-100 text-slate-500 border-b border-slate-200 text-left font-mono uppercase text-xs">
-                            <th class="py-4 px-6 text-center w-12">#</th>
-                            <th class="py-4 px-6">Informasi Dasar</th>
-                            <th class="py-4 px-6 w-40">Klasifikasi</th>
-                            <th class="py-4 px-6 text-right w-48">Nilai Satuan</th>
-                            <th class="py-4 px-6 text-center w-36">Opsi</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100">
-                        @forelse($products ?? [] as $index => $item)
-                        <tr class="hover:bg-slate-50/50">
-                            <td class="py-5 px-6 text-center font-mono text-slate-400">{{ $index + 1 }}</td>
-                            <td class="py-5 px-6">
-                                <span class="block text-base font-semibold text-slate-900">{{ $item->name }}</span>
-                                <span class="block text-xs text-slate-400 font-mono mt-0.5">{{ $item->description }}</span>
-                            </td>
-                            <td class="py-5 px-6">
-                                <span class="text-xs font-mono bg-slate-100 border border-slate-200 text-slate-600 px-2 py-1 rounded">
-                                    {{ $item->kategori->name ?? 'N/A' }}
-                                </span>
-                            </td>
-                            <td class="py-5 px-6 text-right font-mono font-bold text-slate-900">
-                                Rp{{ number_format($item->price, 0, ',', '.') }}
-                            </td>
-                            <td class="py-5 px-6">
-                                <div class="flex items-center justify-center space-x-4 text-xs font-bold uppercase tracking-wider">
-                                    <a href="{{ route('produk.edit', $item->id) }}" class="text-amber-600 hover:text-amber-700">Ubah</a>
-                                    <form action="{{ route('produk.destroy', $item->id) }}" method="POST" class="inline">
-                                        @csrf @method('DELETE')
-                                        <button type="submit" onclick="return confirm('Hapus data?')" class="text-rose-600 hover:text-rose-700">Hapus</button>
-                                    </form>
-                                </div>
-                            </td>
-                        </tr>
-                        @empty
-                        <tr>
-                            <td colspan="5" class="py-16 text-center text-slate-400 italic">
-                                Belum ada berkas produk terdaftar dalam log sistem.
-                            </td>
-                        </tr>
-                        @endforelse
-                    </tbody>
-                </table>
+            <!-- Tabel Produk Card -->
+            <div class="bg-slate-800/50 backdrop-blur-sm border border-slate-700/70 rounded-2xl overflow-hidden shadow-xl">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm text-slate-300">
+                        <thead class="bg-slate-800/80 text-xs font-bold uppercase tracking-wider text-slate-400 border-b border-slate-700/70">
+                            <tr>
+                                <th scope="col" class="py-4 px-6 text-center w-16">#</th>
+                                <th scope="col" class="py-4 px-6">Informasi Dasar</th>
+                                <th scope="col" class="py-4 px-6">Klasifikasi</th>
+                                <th scope="col" class="py-4 px-6 text-right">Nilai Satuan</th>
+                                <th scope="col" class="py-4 px-6 text-center w-36">Opsi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody class="divide-y divide-slate-700/50">
+                            @forelse($products as $product)
+                                <tr class="hover:bg-slate-800/60 transition-colors">
+                                    <td class="py-4 px-6 text-center font-semibold text-slate-400">
+                                        {{ $loop->iteration }}
+                                    </td>
+                                    <td class="py-4 px-6">
+                                        <a href="{{ route('produk.show', $product->id) }}" class="font-bold text-white text-base hover:text-teal-400 transition-colors">
+                                            {{ $product->name ?? $product->nama ?? '-' }}
+                                        </a>
+                                        <div class="text-xs text-slate-400 mt-0.5 line-clamp-1">
+                                            {{ $product->description ?? $product->deskripsi ?? '-' }}
+                                        </div>
+                                    </td>
+                                    <td class="py-4 px-6">
+                                        <span class="inline-flex items-center px-3 py-1 text-xs font-medium text-teal-300 bg-teal-500/10 rounded-full border border-teal-500/20">
+                                            {{ $product->kategori->name ?? $product->kategori->nama ?? 'Umum' }}
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-6 text-right font-bold text-white tracking-wide">
+                                        Rp {{ number_format($product->price ?? $product->harga ?? 0, 0, ',', '.') }}
+                                    </td>
+                                    <td class="py-4 px-6">
+                                        <div class="flex items-center justify-center gap-3">
+                                            <a href="{{ route('produk.edit', $product->id) }}" class="text-xs font-semibold text-amber-400 hover:text-amber-300 transition-colors">
+                                                Ubah
+                                            </a>
+                                            <form action="{{ route('produk.destroy', $product->id) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus item ini?');">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="text-xs font-semibold text-rose-400 hover:text-rose-300 transition-colors">
+                                                    Hapus
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="5" class="py-8 text-center text-slate-500 text-sm">
+                                        Belum ada data produk terdaftar.
+                                    </td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
             </div>
 
         </div>

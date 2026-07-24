@@ -1,61 +1,59 @@
 <x-app-layout>
-    <x-page-header
-        title="{{ $product->name }}"
-    >
-        <x-slot:actions>
-            <a href="{{ route('produk.index') }}"
-               class="inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-medium rounded-md shadow-sm transition">
-                Kembali
-            </a>
-        </x-slot:actions>
-    </x-page-header>
+    <div class="py-10 bg-slate-900 min-h-screen text-slate-100 font-sans">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
 
-    <div class="grid gap-6 md:grid-cols-3">
-        <div class="md:col-span-2 bg-white border border-slate-200 rounded-lg p-6 space-y-4">
-            <div>
-                <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Kategori</p>
-                <p class="mt-1 text-sm text-slate-900">
-                    @if ($product->kategori)
-                        <a href="{{ route('kategori.show', $product->kategori) }}" class="hover:underline">{{ $product->kategori->name }}</a>
-                    @else
-                        <span class="text-slate-400">Tanpa kategori</span>
-                    @endif
-                </p>
-            </div>
-            <div>
-                <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Harga</p>
-                <p class="mt-1 text-2xl font-semibold text-slate-900 tabular-nums">Rp {{ number_format((float) $product->price, 0, ',', '.') }}</p>
-            </div>
-            <div>
-                <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Deskripsi</p>
-                <p class="mt-1 text-sm text-slate-700 whitespace-pre-line">{{ $product->description }}</p>
-            </div>
-            <div class="pt-4 border-t border-slate-100 flex items-center gap-3">
-                <a href="{{ route('produk.edit', $product) }}"
-                   class="inline-flex items-center px-4 py-2 bg-slate-700 hover:bg-slate-600 text-white text-sm font-medium rounded-md border border-slate-700 shadow-sm transition">
-                    Edit Produk
+            <div class="flex items-center justify-between mb-8 pb-6 border-b border-slate-800">
+                <div>
+                    <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-teal-400 mb-1">
+                        <a href="{{ route('produk.index') }}" class="hover:underline">Katalog</a>
+                        <span>/</span>
+                        <span>Detail Spesifikasi</span>
+                    </div>
+                    <h1 class="text-3xl font-extrabold text-white tracking-tight">
+                        {{ $product->name ?? $product->nama ?? 'Detail Produk' }}
+                    </h1>
+                </div>
+
+                <a href="{{ route('produk.edit', $product->id) }}" class="px-4 py-2 bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/30 text-xs font-bold rounded-xl">
+                    Edit Item
                 </a>
-                <form action="{{ route('produk.destroy', $product) }}" method="POST" class="inline">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit"
-                            onclick="return confirm('Hapus produk ini?')"
-                            class="inline-flex items-center px-4 py-2 bg-white border border-red-200 hover:bg-red-50 text-red-600 text-sm font-medium rounded-md transition">
-                        Hapus
-                    </button>
-                </form>
             </div>
-        </div>
 
-        <div class="bg-white border border-slate-200 rounded-lg p-6 space-y-4">
-            <div>
-                <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Dibuat</p>
-                <p class="mt-1 text-sm text-slate-700">{{ $product->created_at->format('d M Y, H:i') }}</p>
+            <div class="bg-slate-800/50 backdrop-blur-sm border border-slate-700/70 rounded-2xl p-6 sm:p-8 shadow-xl space-y-6">
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-1">Klasifikasi Kategori</span>
+                        <span class="inline-flex items-center px-3 py-1 text-xs font-medium text-teal-300 bg-teal-500/10 rounded-full border border-teal-500/20">
+                            {{ $product->kategori->name ?? $product->kategori->nama ?? 'Umum' }}
+                        </span>
+                    </div>
+
+                    <div>
+                        <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-1">Nilai Satuan / Harga</span>
+                        <div class="text-2xl font-extrabold text-white tracking-tight">
+                            Rp {{ number_format($product->price ?? $product->harga ?? 0, 0, ',', '.') }}
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="border-slate-700/50">
+
+                <div>
+                    <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-2">Deskripsi & Spesifikasi Produk</span>
+                    <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-4 text-sm text-slate-300 leading-relaxed min-h-[100px]">
+                        {{ $product->description ?? $product->deskripsi ?? 'Tidak ada deskripsi tambahan.' }}
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-slate-700/50 flex items-center justify-between text-xs text-slate-500">
+                    <a href="{{ route('produk.index') }}" class="text-teal-400 hover:underline font-medium">
+                        &larr; Kembali ke daftar katalog
+                    </a>
+                </div>
+
             </div>
-            <div>
-                <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Diperbarui</p>
-                <p class="mt-1 text-sm text-slate-700">{{ $product->updated_at->diffForHumans() }}</p>
-            </div>
+
         </div>
     </div>
 </x-app-layout>
